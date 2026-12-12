@@ -8,6 +8,8 @@
 
 [Таблица, методика и ссылки на Apple](data/ios-storefronts/README.md) · [12 наблюдений в CSV](data/ios-storefronts/observations-2026-12-12.csv) · [Расширенный каталог клиентов Nordic VPN](https://nordic-devs.com/data/vpn-klienty/)
 
+[Реестр источников VPN-клиентов](https://github.com/NordicVPN/vpn-client-sources) связывает ссылки на загрузку с документацией издателей. Для наблюдений на устройстве используйте [карточки ручной проверки VPN на iOS и Android](https://github.com/NordicVPN/vpn-app-testing).
+
 ## История лимитов Claude, Codex и Antigravity
 
 В снимке от 11 декабря 2026 года **122 исторические записи**. В каждой строке указан тип события. В наборе есть общие и запасные сбросы, изменения лимитов и анонсы. Для последней записи Codex в описании указано расхождение по времени анонса и подтверждения.
