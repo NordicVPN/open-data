@@ -1,0 +1,210 @@
+{
+  "profile": "tabular-data-package",
+  "name": "nordic-vpn-open-data",
+  "title": "Nordic VPN Open Data",
+  "version": "2026.12.12.1",
+  "description": "Selected App Store storefront observations and a historical AI limit events snapshot.",
+  "homepage": "https://nordic-devs.com/data/",
+  "contributors": [
+    {
+      "title": "Nordic VPN",
+      "path": "https://nordic-devs.com/",
+      "role": "publisher"
+    }
+  ],
+  "resources": [
+    {
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "name": "ios-storefronts",
+      "title": "Selected iOS listings in RU and US storefronts",
+      "path": "data/ios-storefronts/observations-2026-12-12.csv",
+      "description": "Apple Lookup responses by App Store ID and storefront. Physical installation or connection is a separate measurement.",
+      "sources": [
+        {
+          "title": "Apple iTunes Lookup",
+          "path": "https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/LookupExamples.html"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "checked_at_utc",
+            "type": "datetime",
+            "constraints": {
+              "required": true
+            },
+            "description": "Time of the Lookup observation in UTC."
+          },
+          {
+            "name": "storefront",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "app",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "description": "Short label for the selected card."
+          },
+          {
+            "name": "app_store_id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "pattern": "^[0-9]+$"
+            }
+          },
+          {
+            "name": "http_status",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "enum": [
+                200
+              ]
+            }
+          },
+          {
+            "name": "lookup_status",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "id_returned",
+                "id_not_returned"
+              ]
+            }
+          },
+          {
+            "name": "version",
+            "type": "string",
+            "description": "Version from the returned card. Empty when the identifier was absent."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "checked_at_utc",
+          "storefront",
+          "app_store_id"
+        ]
+      }
+    },
+    {
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "name": "ai-limits",
+      "title": "Historical AI limit events",
+      "path": "data/ai-resets/ai-resets.csv",
+      "description": "Historical public announcements and events for Claude, Codex and Antigravity. See data/ai-resets/README.md for the disputed Codex record in the 11 December 2026 snapshot.",
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0 International",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Nordic VPN AI Limit Resets",
+          "path": "https://nordic-devs.com/blog/ai-limit-reset/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "service",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "claude",
+                "codex",
+                "antigravity"
+              ]
+            }
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "time_utc",
+            "type": "string",
+            "description": "UTC, HH:mm where known.",
+            "constraints": {
+              "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+            }
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "global",
+                "banked",
+                "global+banked",
+                "limit_change",
+                "promised"
+              ]
+            }
+          },
+          {
+            "name": "trigger",
+            "type": "string"
+          },
+          {
+            "name": "until",
+            "type": "string",
+            "description": "Expiry timestamp where recorded, in the source format."
+          },
+          {
+            "name": "note_ru",
+            "type": "string"
+          },
+          {
+            "name": "note_en",
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "format": "uri"
+          },
+          {
+            "name": "confidence",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -5,7 +5,7 @@ type: dataset
 authors:
   - name: "Nordic VPN"
     website: "https://nordic-devs.com/"
-version: "2026.12.12"
+version: "2026.12.12.1"
 date-released: "2026-12-12"
 url: "https://nordic-devs.com/data/"
 
