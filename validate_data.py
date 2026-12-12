@@ -9,16 +9,24 @@ from urllib.parse import parse_qs, urlsplit
 
 
 ROOT = Path(__file__).resolve().parent
+AI_JSON = "data/ai-resets/ai-resets.json"
+EVENT_KEY = ("service", "date", "time_utc", "source")
 
 
-def verify_checksums():
+def verify_checksums(expected_paths):
+    verified = set()
     for line in (ROOT / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
         expected, name = line.split("  ", 1)
         path = ROOT / name
+        if name not in expected_paths or name in verified:
+            raise ValueError(f"Unexpected or duplicate checksum entry: {name}")
         if not path.resolve().is_relative_to(ROOT) or not path.is_file():
             raise ValueError(f"Invalid checksum path: {name}")
         if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError(f"Checksum mismatch: {name}")
+        verified.add(name)
+    if verified != expected_paths:
+        raise ValueError(f"Missing checksums: {sorted(expected_paths - verified)}")
 
 
 def read_table(resource):
@@ -56,7 +64,7 @@ def verify_storefronts(rows):
 
 
 def verify_ai_limits(rows):
-    payload = json.loads((ROOT / "data/ai-resets/ai-resets.json").read_bytes())
+    payload = json.loads((ROOT / AI_JSON).read_bytes())
     fields = list(rows[0])
     expected = Counter(
         tuple(row[field] for field in fields)
@@ -71,15 +79,35 @@ def verify_ai_limits(rows):
         raise ValueError("AI limits CSV and JSON differ")
 
 
+def verify_ai_reviews(events, reviews):
+    event_keys = Counter(tuple(row[field] for field in EVENT_KEY) for row in events)
+    reviewed = set()
+    for row in reviews:
+        key = tuple(row[field] for field in EVENT_KEY)
+        if not all(key) or event_keys[key] != 1 or key in reviewed:
+            raise ValueError(f"AI review must match one distinct source row: {key}")
+        if row["review_status"] != "disputed" or not row["reason"].strip():
+            raise ValueError(f"Invalid AI review: {key}")
+        evidence = urlsplit(row["evidence_url"])
+        if evidence.scheme != "https" or not evidence.hostname:
+            raise ValueError(f"Invalid AI review evidence URL: {key}")
+        reviewed.add(key)
+
+
 def main():
-    verify_checksums()
     package = json.loads((ROOT / "datapackage.json").read_bytes())
     resources = {resource["name"]: resource for resource in package["resources"]}
+    verify_checksums({resource["path"] for resource in resources.values()} | {AI_JSON})
     storefronts = read_table(resources["ios-storefronts"])
     ai_limits = read_table(resources["ai-limits"])
+    reviews = read_table(resources["ai-limit-reviews"])
     verify_storefronts(storefronts)
     verify_ai_limits(ai_limits)
-    print(f"Verified: {len(storefronts)} Apple Lookup observations, {len(ai_limits)} AI limit records.")
+    verify_ai_reviews(ai_limits, reviews)
+    print(
+        f"Verified: {len(storefronts)} Apple Lookup observations, "
+        f"{len(ai_limits)} AI limit records, {len(reviews)} AI review records."
+    )
 
 
 if __name__ == "__main__":
