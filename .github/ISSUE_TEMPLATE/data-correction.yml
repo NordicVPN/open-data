@@ -1,0 +1,24 @@
+name: Исправление данных
+description: Уточнить строку или сообщить об изменении с публичным источником
+title: "[Данные] "
+body:
+  - type: markdown
+    attributes:
+      value: "Публикуйте здесь только сведения, доступные без входа. Для проверки строки достаточно ID, даты и публичной ссылки."
+  - type: dropdown
+    id: dataset
+    attributes:
+      label: Набор
+      options:
+        - App Store
+        - Лимиты ИИ
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: Строка и предлагаемое исправление
+      description: "Укажите время проверки, витрину и App Store ID или сервис и дату события. Добавьте публичный URL источника."
+    validations:
+      required: true
+

@@ -1,0 +1,13 @@
+checked_at_utc,storefront,app,app_store_id,http_status,lookup_status,version,source_url
+2026-12-12T10:35:27Z,RU,Nimb,6835415042,200,id_returned,1.2.1,https://itunes.apple.com/lookup?id=6835415042&country=ru
+2026-12-12T10:35:27Z,US,Nimb,6835415042,200,id_returned,1.2.1,https://itunes.apple.com/lookup?id=6835415042&country=us
+2026-12-12T10:35:27Z,RU,OneXray,6745748773,200,id_returned,26.12.1,https://itunes.apple.com/lookup?id=6745748773&country=ru
+2026-12-12T10:35:27Z,US,OneXray,6745748773,200,id_returned,26.12.1,https://itunes.apple.com/lookup?id=6745748773&country=us
+2026-12-12T10:35:28Z,RU,VPNET,6756558545,200,id_returned,1.425,https://itunes.apple.com/lookup?id=6756558545&country=ru
+2026-12-12T10:35:28Z,US,VPNET,6756558545,200,id_returned,1.425,https://itunes.apple.com/lookup?id=6756558545&country=us
+2026-12-12T10:35:28Z,RU,Happ,6504287215,200,id_not_returned,,https://itunes.apple.com/lookup?id=6504287215&country=ru
+2026-12-12T10:35:27Z,US,Happ,6504287215,200,id_returned,6.5.0,https://itunes.apple.com/lookup?id=6504287215&country=us
+2026-12-12T10:35:28Z,RU,AmneziaVPN,1600529900,200,id_not_returned,,https://itunes.apple.com/lookup?id=1600529900&country=ru
+2026-12-12T10:35:28Z,US,AmneziaVPN,1600529900,200,id_returned,5.1.1,https://itunes.apple.com/lookup?id=1600529900&country=us
+2026-12-12T10:35:28Z,RU,AmneziaWG,6478942365,200,id_returned,3.1.4,https://itunes.apple.com/lookup?id=6478942365&country=ru
+2026-12-12T10:35:28Z,US,AmneziaWG,6478942365,200,id_returned,3.1.4,https://itunes.apple.com/lookup?id=6478942365&country=us

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "When citing these data, include the snapshot date and the dataset or release URL."
+title: "Nordic VPN Open Data"
+type: dataset
+authors:
+  - name: "Nordic VPN"
+    website: "https://nordic-devs.com/"
+version: "2026.12.12"
+date-released: "2026-12-12"
+url: "https://nordic-devs.com/data/"
+
